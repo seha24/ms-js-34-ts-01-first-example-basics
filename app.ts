@@ -10,8 +10,22 @@ function add(a: number, b: number) {
 //   console.log(result);
 // }
 
-function printResult(result: any) {
-  console.log(result);
+/*
+function printResult(result: any, printMode: string = '') {
+  if (printMode === 'console') {
+    console.log(result);
+  } else if (printMode === 'alert') {
+    alert(result);
+  }
+}
+*/
+
+function printResult(result: any, printMode: 'console' | 'alert') {
+  if (printMode === 'console') {
+    console.log(result);
+  } else if (printMode === 'alert') {
+    alert(result);
+  }
 }
 
 /*
@@ -34,7 +48,7 @@ buttonElement.addEventListener('click', () => {
   const num2 = +num2Input.value;
 
   const result = add(num1, num2);
-  printResult(result);
+  // printResult(result);
 
   // const resultContainer: object = { res: result };
   // const resultContainer: { res: number } = { res: result };
@@ -47,10 +61,13 @@ buttonElement.addEventListener('click', () => {
     },
   };
 
-  printResult(resultContainer.res);
+  // printResult(resultContainer.res);
 
   results.push(resultContainer);
-  printResult(results);
+  // printResult(results);
 
-  results[0].print();
+  // results[0].print();
+
+  printResult(result, 'console');
+  printResult(result, 'alert');
 });

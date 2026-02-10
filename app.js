@@ -7,16 +7,15 @@ function add(a, b) {
 // function printResult(result: number) {
 //   console.log(result);
 // }
-function printResult(result) {
-    console.log(result);
+function printResult(result, printMode) {
+    if (printMode === void 0) { printMode = ''; }
+    if (printMode === 'console') {
+        console.log(result);
+    }
+    else if (printMode === 'alert') {
+        alert(result);
+    }
 }
-/*
-// const result = add('5', 3);
-const result = add(5, 3);
-
-console.log(result);
-*/
-// const results: { res: number }[] = [];
 var results = [];
 var names = ['John', 'Kate'];
 buttonElement.addEventListener('click', function () {
@@ -37,4 +36,6 @@ buttonElement.addEventListener('click', function () {
     results.push(resultContainer);
     printResult(results);
     results[0].print();
+    printResult(result, 'console');
+    printResult(result, 'alert');
 });
