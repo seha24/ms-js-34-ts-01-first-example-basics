@@ -129,12 +129,31 @@ buttonElement.addEventListener('click', () => {
 //   }
 // }
 
-class User {
+interface Greetable {
+  name: string;
+}
+
+interface printable {
+  print(): void;
+}
+
+class User implements Greetable, printable {
   constructor(
     public name: string,
     private age: number,
   ) {}
+
+  print(): void {
+    console.log(this.name);
+  }
 }
+
+// class User {
+//   constructor(
+//     public name: string,
+//     private age: number,
+//   ) {}
+// }
 
 class Admin extends User {
   constructor(

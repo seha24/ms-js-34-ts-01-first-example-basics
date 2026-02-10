@@ -1,12 +1,16 @@
-var num1Input = document.getElementById('num1');
-var num2Input = document.getElementById('num2');
-var buttonElement = document.querySelector('button');
-function add(a, b) {
-    return a + b;
+/*
+const num1Input = document.getElementById('num1') as HTMLInputElement;
+const num2Input = <HTMLInputElement>document.getElementById('num2');
+const buttonElement = document.querySelector('button') as HTMLButtonElement;
+
+function add(a: number, b: number) {
+  return a + b;
 }
+
 // function printResult(result: number) {
 //   console.log(result);
 // }
+
 /*
 function printResult(result: any, printMode: string = '') {
   if (printMode === 'console') {
@@ -16,25 +20,55 @@ function printResult(result: any, printMode: string = '') {
   }
 }
 */
-/*
-function printResult(result: any, printMode: 'console' | 'alert') {
-  if (printMode === 'console') {
-    console.log(result);
-  } else if (printMode === 'alert') {
-    alert(result);
-  }
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = function (d, b) {
+        extendStatics = Object.setPrototypeOf ||
+            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
+        return extendStatics(d, b);
+    };
+    return function (d, b) {
+        if (typeof b !== "function" && b !== null)
+            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var User = /** @class */ (function () {
+    function User(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+    User.prototype.print = function () {
+        console.log(this.name);
+    };
+    return User;
+}());
+// class User {
+//   constructor(
+//     public name: string,
+//     private age: number,
+//   ) {}
+// }
+var Admin = /** @class */ (function (_super) {
+    __extends(Admin, _super);
+    function Admin(name, age, permissions) {
+        var _this = _super.call(this, name, age) || this;
+        _this.permissions = permissions;
+        return _this;
+    }
+    return Admin;
+}(User));
+var user1 = new User('jack', 34);
+console.log(user1.name);
+// console.log(user1.age); //Property 'age' is private and only accessible within class 'User'.
+var num1Input = document.getElementById('num1');
+var num2Input = document.getElementById('num2');
+var buttonElement = document.querySelector('button');
+function add(a, b) {
+    return a + b;
 }
-*/
-/*
-type PrintMode = 'console' | 'alert';
-function printResult(result: string | number, printMode: PrintMode) {
-  if (printMode === 'console') {
-    console.log(result);
-  } else if (printMode === 'alert') {
-    alert(result);
-  }
-}
-*/
 var OutputMode;
 (function (OutputMode) {
     OutputMode[OutputMode["CONSOLE"] = 0] = "CONSOLE";
@@ -48,15 +82,13 @@ function printResult(result, printMode) {
         alert(result);
     }
 }
+// type CalculationResult = { res: number; print: () => void }[];
 var results = [];
 var names = ['John', 'Kate'];
 buttonElement.addEventListener('click', function () {
     var num1 = +num1Input.value;
     var num2 = +num2Input.value;
     var result = add(num1, num2);
-    // printResult(result);
-    // const resultContainer: object = { res: result };
-    // const resultContainer: { res: number } = { res: result };
     var resultContainer = {
         //
         res: result,
@@ -64,12 +96,7 @@ buttonElement.addEventListener('click', function () {
             console.log(this.res);
         },
     };
-    // printResult(resultContainer.res);
     results.push(resultContainer);
-    // printResult(results);
-    // results[0].print();
-    // printResult(result, 'console');
-    // printResult(result, 'alert');
     printResult(result, OutputMode.CONSOLE);
     printResult(result, OutputMode.ALERT);
 });
