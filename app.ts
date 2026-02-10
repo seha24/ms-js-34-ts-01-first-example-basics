@@ -29,12 +29,26 @@ function printResult(result: any, printMode: 'console' | 'alert') {
   }
 }
 */
-
+/*
 type PrintMode = 'console' | 'alert';
 function printResult(result: string | number, printMode: PrintMode) {
   if (printMode === 'console') {
     console.log(result);
   } else if (printMode === 'alert') {
+    alert(result);
+  }
+}
+*/
+
+enum OutputMode {
+  CONSOLE,
+  ALERT,
+}
+
+function printResult(result: string | number, printMode: OutputMode) {
+  if (printMode === OutputMode.CONSOLE) {
+    console.log(result);
+  } else if (printMode === OutputMode.ALERT) {
     alert(result);
   }
 }
@@ -79,6 +93,9 @@ buttonElement.addEventListener('click', () => {
 
   // results[0].print();
 
-  printResult(result, 'console');
-  printResult(result, 'alert');
+  // printResult(result, 'console');
+  // printResult(result, 'alert');
+
+  printResult(result, OutputMode.CONSOLE);
+  printResult(result, OutputMode.ALERT);
 });
