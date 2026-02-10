@@ -320,7 +320,9 @@ interface CalculationContainer {
 type CalculationResult = CalculationContainer[];
 // type CalculationResult = { res: number; print: () => void }[];
 
-const results: CalculationResult = [];
+// const results: CalculationResult = [];
+// const results: Array<any> = [];
+const results: Array<CalculationContainer> = [];
 
 const names = ['John', 'Kate'];
 
