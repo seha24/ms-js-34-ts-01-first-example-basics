@@ -1,3 +1,114 @@
+/*
+const num1Input = document.getElementById('num1') as HTMLInputElement;
+const num2Input = <HTMLInputElement>document.getElementById('num2');
+const buttonElement = document.querySelector('button') as HTMLButtonElement;
+
+function add(a: number, b: number) {
+  return a + b;
+}
+
+// function printResult(result: number) {
+//   console.log(result);
+// }
+
+/*
+function printResult(result: any, printMode: string = '') {
+  if (printMode === 'console') {
+    console.log(result);
+  } else if (printMode === 'alert') {
+    alert(result);
+  }
+}
+*/
+
+/*
+function printResult(result: any, printMode: 'console' | 'alert') {
+  if (printMode === 'console') {
+    console.log(result);
+  } else if (printMode === 'alert') {
+    alert(result);
+  }
+}
+*/
+/*
+type PrintMode = 'console' | 'alert';
+function printResult(result: string | number, printMode: PrintMode) {
+  if (printMode === 'console') {
+    console.log(result);
+  } else if (printMode === 'alert') {
+    alert(result);
+  }
+}
+*/
+
+/*
+enum OutputMode {
+  CONSOLE,
+  ALERT,
+}
+
+function printResult(result: string | number, printMode: OutputMode) {
+  if (printMode === OutputMode.CONSOLE) {
+    console.log(result);
+  } else if (printMode === OutputMode.ALERT) {
+    alert(result);
+  }
+}
+
+/*
+// const result = add('5', 3);
+const result = add(5, 3);
+
+console.log(result);
+*/
+
+// const results: { res: number }[] = [];
+// const results: { res: number; print: () => void }[] = [];
+
+/*
+type CalculationResult = { res: number; print: () => void }[];
+const results: CalculationResult = [];
+
+const names = ['John', 'Kate'];
+
+buttonElement.addEventListener('click', () => {
+  const num1 = +num1Input.value;
+  const num2 = +num2Input.value;
+
+  const result = add(num1, num2);
+  // printResult(result);
+
+  // const resultContainer: object = { res: result };
+  // const resultContainer: { res: number } = { res: result };
+
+  const resultContainer = {
+    //
+    res: result,
+    print() {
+      console.log(this.res);
+    },
+  };
+
+  // printResult(resultContainer.res);
+
+  results.push(resultContainer);
+  // printResult(results);
+
+  // results[0].print();
+
+  // printResult(result, 'console');
+  // printResult(result, 'alert');
+
+  printResult(result, OutputMode.CONSOLE);
+  printResult(result, OutputMode.ALERT);
+});
+*/
+
+//----------------------------------------------------------------------------------------------------
+//----------------------------------------------------------------------------------------------------
+//----------------------------------------------------------------------------------------------------
+//----------------------------------- 007 Classes & Interfaces
+
 const num1Input = document.getElementById('num1') as HTMLInputElement;
 const num2Input = <HTMLInputElement>document.getElementById('num2');
 const buttonElement = document.querySelector('button') as HTMLButtonElement;
