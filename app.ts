@@ -171,7 +171,15 @@ function printResult(result: string | number, printMode: OutputMode) {
   }
 }
 
-type CalculationResult = { res: number; print: () => void }[];
+interface CalculationContainer {
+  res: number;
+  // print: () => void;
+  print(): void;
+}
+
+type CalculationResult = CalculationContainer[];
+// type CalculationResult = { res: number; print: () => void }[];
+
 const results: CalculationResult = [];
 
 const names = ['John', 'Kate'];
