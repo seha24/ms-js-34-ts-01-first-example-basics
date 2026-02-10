@@ -22,7 +22,11 @@ console.log(result);
 */
 
 // const results: { res: number }[] = [];
-const results: { res: number; print: () => void }[] = [];
+// const results: { res: number; print: () => void }[] = [];
+
+type CalculationResult = { res: number; print: () => void }[];
+const results: CalculationResult = [];
+
 const names = ['John', 'Kate'];
 
 buttonElement.addEventListener('click', () => {
