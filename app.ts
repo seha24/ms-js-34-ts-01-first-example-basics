@@ -21,7 +21,8 @@ const result = add(5, 3);
 console.log(result);
 */
 
-const results: { res: number }[] = [];
+// const results: { res: number }[] = [];
+const results: { res: number; print: () => void }[] = [];
 const names = ['John', 'Kate'];
 
 buttonElement.addEventListener('click', () => {
@@ -33,9 +34,19 @@ buttonElement.addEventListener('click', () => {
 
   // const resultContainer: object = { res: result };
   // const resultContainer: { res: number } = { res: result };
-  const resultContainer = { res: result };
+
+  const resultContainer = {
+    //
+    res: result,
+    print() {
+      console.log(this.res);
+    },
+  };
+
   printResult(resultContainer.res);
 
   results.push(resultContainer);
   printResult(results);
+
+  results[0].print();
 });
