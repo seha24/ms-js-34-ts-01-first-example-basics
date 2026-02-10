@@ -83,6 +83,8 @@ function printResult(result, printMode) {
     }
 }
 // type CalculationResult = { res: number; print: () => void }[];
+// const results: CalculationResult = [];
+// const results: Array<any> = [];
 var results = [];
 var names = ['John', 'Kate'];
 buttonElement.addEventListener('click', function () {
@@ -100,3 +102,9 @@ buttonElement.addEventListener('click', function () {
     printResult(result, OutputMode.CONSOLE);
     printResult(result, OutputMode.ALERT);
 });
+function logAndEcho(val) {
+    console.log(val);
+    return val;
+}
+logAndEcho('Hello!');
+logAndEcho('Hello there!').split(' ');
