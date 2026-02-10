@@ -20,7 +20,18 @@ function printResult(result: any, printMode: string = '') {
 }
 */
 
+/*
 function printResult(result: any, printMode: 'console' | 'alert') {
+  if (printMode === 'console') {
+    console.log(result);
+  } else if (printMode === 'alert') {
+    alert(result);
+  }
+}
+*/
+
+type PrintMode = 'console' | 'alert';
+function printResult(result: string | number, printMode: PrintMode) {
   if (printMode === 'console') {
     console.log(result);
   } else if (printMode === 'alert') {
