@@ -109,13 +109,40 @@ buttonElement.addEventListener('click', () => {
 //----------------------------------------------------------------------------------------------------
 //----------------------------------- 007 Classes & Interfaces
 
-class User {
-  public name: string;
-  private age: number;
+// class User {
+//   public name: string;
+//   private age: number;
 
-  constructor(name: string, age: number) {
-    this.name = name;
-    this.age = age;
+//   constructor(name: string, age: number) {
+//     this.name = name;
+//     this.age = age;
+//   }
+// }
+
+// class User {
+//   constructor(
+//     public name: string,
+//     private age: number,
+//   ) {
+//     this.name = name;
+//     this.age = age;
+//   }
+// }
+
+class User {
+  constructor(
+    public name: string,
+    private age: number,
+  ) {}
+}
+
+class Admin extends User {
+  constructor(
+    name: string,
+    age: number,
+    private permissions: string[],
+  ) {
+    super(name, age);
   }
 }
 
