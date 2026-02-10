@@ -6,7 +6,11 @@ function add(a: number, b: number) {
   return a + b;
 }
 
-function printResult(result: number) {
+// function printResult(result: number) {
+//   console.log(result);
+// }
+
+function printResult(result: any) {
   console.log(result);
 }
 
@@ -17,11 +21,21 @@ const result = add(5, 3);
 console.log(result);
 */
 
+const results: { res: number }[] = [];
+const names = ['John', 'Kate'];
+
 buttonElement.addEventListener('click', () => {
   const num1 = +num1Input.value;
   const num2 = +num2Input.value;
 
   const result = add(num1, num2);
-
   printResult(result);
+
+  // const resultContainer: object = { res: result };
+  // const resultContainer: { res: number } = { res: result };
+  const resultContainer = { res: result };
+  printResult(resultContainer.res);
+
+  results.push(resultContainer);
+  printResult(results);
 });
